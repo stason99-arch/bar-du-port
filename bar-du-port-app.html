@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bar Du Port — Dubai Operations</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #080808;
+  --bg2: #111111;
+  --card: #161616;
+  --card2: #1e1e1e;
+  --gold: #D4A843;
+  --gold-dim: #8a6a1a;
+  --gold-bright: #f0c060;
+  --red: #c0392b;
+  --green: #27ae60;
+  --blue: #2980b9;
+  --purple: #8e44ad;
+  --text: #ffffff;
+  --text2: #aaaaaa;
+  --text3: #555555;
+  --border: rgba(212,168,67,0.18);
+  --border-dim: rgba(255,255,255,0.06);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--bg);color:var(--text);font-family:'Raleway',sans-serif;min-height:100vh;overflow-x:hidden;}
+.screen{display:none;min-height:100vh;}
+.screen.active{display:block;}
+
+/* ── LOGIN ── */
+#s-login{position:relative;display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:hidden;}
+.l-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 50% -10%,rgba(212,168,67,.09) 0%,transparent 65%),radial-gradient(ellipse 50% 40% at 90% 110%,rgba(192,57,43,.07) 0%,transparent 55%),url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.012'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.l-ghost{position:absolute;font-family:'Cinzel',serif;font-size:22vw;font-weight:900;color:rgba(255,255,255,.012);white-space:nowrap;top:50%;left:50%;transform:translate(-50%,-50%);user-select:none;letter-spacing:-.02em;}
+.l-wrap{position:relative;z-index:5;text-align:center;animation:fadeUp .9s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.l-eyebrow{font-size:10px;letter-spacing:.35em;color:var(--gold);text-transform:uppercase;margin-bottom:10px;}
+.l-rule{display:flex;align-items:center;gap:14px;justify-content:center;margin-bottom:10px;}
+.l-rule-line{width:50px;height:1px;background:var(--gold);}
+.l-title{font-family:'Cinzel',serif;font-size:clamp(40px,6vw,72px);font-weight:700;color:#fff;letter-spacing:.06em;line-height:1;}
+.l-city{font-family:'Cinzel',serif;font-size:clamp(11px,1.4vw,15px);font-weight:400;color:var(--text3);letter-spacing:.35em;text-transform:uppercase;margin-bottom:52px;}
+.l-divider{width:1px;height:36px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);margin:0 auto 36px;}
+.l-prompt{font-size:10px;letter-spacing:.2em;color:var(--text3);text-transform:uppercase;margin-bottom:22px;}
+.l-roles{display:flex;gap:18px;justify-content:center;}
+.r-card{width:188px;padding:28px 20px;background:var(--card);border:1px solid rgba(255,255,255,.07);border-radius:3px;cursor:pointer;transition:all .3s ease;position:relative;overflow:hidden;}
+.r-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(212,168,67,.07) 0%,transparent 100%);opacity:0;transition:opacity .3s;}
+.r-card:hover::before,.r-card.sel::before{opacity:1;}
+.r-card:hover,.r-card.sel{border-color:var(--gold);transform:translateY(-5px);box-shadow:0 20px 40px rgba(0,0,0,.5),0 0 24px rgba(212,168,67,.12);}
+.r-icon{width:52px;height:52px;margin:0 auto 14px;background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;}
+.r-name{font-family:'Cinzel',serif;font-size:12px;font-weight:600;letter-spacing:.15em;color:#fff;margin-bottom:7px;}
+.r-desc{font-size:9px;letter-spacing:.09em;color:var(--text3);text-transform:uppercase;line-height:1.5;}
+.l-btn{margin-top:32px;padding:13px 46px;background:var(--gold);color:#080808;font-family:'Cinzel',serif;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;transition:all .25s;opacity:0;pointer-events:none;}
+.l-btn.vis{opacity:1;pointer-events:all;}
+.l-btn:hover{background:var(--gold-bright);box-shadow:0 0 28px rgba(212,168,67,.4);}
+
+/* ── NAV ── */
+.nav{position:fixed;top:0;left:0;right:0;z-index:900;height:62px;display:flex;align-items:center;padding:0 36px;background:rgba(8,8,8,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(212,168,67,.08);}
+.nav-brand{font-family:'Cinzel',serif;font-size:15px;font-weight:700;color:var(--gold);letter-spacing:.1em;margin-right:36px;white-space:nowrap;cursor:pointer;}
+.nav-brand span{color:var(--text3);font-weight:400;}
+.nav-links{display:flex;gap:2px;flex:1;}
+.nl{padding:7px 13px;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text2);cursor:pointer;border:none;background:none;font-family:'Raleway',sans-serif;transition:color .2s;border-radius:2px;}
+.nl:hover{color:#fff;}
+.nl.active{color:var(--gold);}
+.nav-r{display:flex;align-items:center;gap:14px;}
+.badge{padding:4px 11px;background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.3);border-radius:2px;font-size:9px;letter-spacing:.15em;color:var(--gold);text-transform:uppercase;font-family:'Cinzel',serif;}
+.nav-out{font-size:10px;color:var(--text3);cursor:pointer;letter-spacing:.08em;text-transform:uppercase;background:none;border:none;font-family:'Raleway',sans-serif;transition:color .2s;}
+.nav-out:hover{color:var(--red);}
+
+/* ── DASHBOARD ── */
+#s-dash .main{padding-top:62px;}
+.dash-hero{padding:56px 36px 32px;position:relative;overflow:hidden;}
+.dash-hero::after{content:'';position:absolute;top:0;right:0;width:55%;height:100%;background:radial-gradient(ellipse at right top,rgba(212,168,67,.06) 0%,transparent 60%);pointer-events:none;}
+.dh-greet{font-size:10px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:7px;}
+.dh-title{font-family:'Cinzel',serif;font-size:clamp(26px,3.5vw,42px);font-weight:700;color:#fff;margin-bottom:4px;}
+.dh-date{font-size:11px;color:var(--text3);letter-spacing:.1em;}
+
+/* Stats */
+.stats{display:flex;gap:2px;padding:0 36px 36px;}
+.stat{flex:1;padding:18px 22px;background:var(--card);border-top:2px solid transparent;transition:border-color .3s;cursor:default;}
+.stat:hover{border-top-color:var(--gold);}
+.st-label{font-size:8px;letter-spacing:.2em;color:var(--text3);text-transform:uppercase;margin-bottom:7px;}
+.st-val{font-family:'Cinzel',serif;font-size:26px;font-weight:600;color:#fff;}
+.st-sub{font-size:9px;color:var(--gold);margin-top:3px;}
+
+/* Section heading */
+.sh{display:flex;align-items:center;gap:14px;padding:0 36px;margin-bottom:18px;}
+.sh h2{font-family:'Cinzel',serif;font-size:13px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:#fff;white-space:nowrap;}
+.sh-line{flex:1;height:1px;background:rgba(255,255,255,.06);}
+
+/* Modules grid */
+.modules{padding:0 36px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px;margin-bottom:44px;}
+.mc{height:210px;position:relative;overflow:hidden;cursor:pointer;border-radius:3px;}
+.mc-bg{position:absolute;inset:0;transition:transform .5s ease;}
+.mc:hover .mc-bg{transform:scale(1.06);}
+.mc-1 .mc-bg{background:linear-gradient(140deg,#0d1b2a 0%,#1b4f72 100%);}
+.mc-2 .mc-bg{background:linear-gradient(140deg,#1a0800 0%,#6e2b0a 100%);}
+.mc-3 .mc-bg{background:linear-gradient(140deg,#0a1a0a 0%,#1d5c1d 100%);}
+.mc-4 .mc-bg{background:linear-gradient(140deg,#13001a 0%,#4a0070 100%);}
+.mc-ov{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 60%);}
+.mc-num{position:absolute;top:14px;right:14px;font-family:'Cinzel',serif;font-size:52px;font-weight:900;color:rgba(255,255,255,.05);line-height:1;}
+.mc-icon{position:absolute;top:18px;left:18px;font-size:26px;opacity:.75;}
+.mc-body{position:absolute;bottom:0;left:0;right:0;padding:18px;}
+.mc-tag{font-size:8px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:5px;}
+.mc-title{font-family:'Cinzel',serif;font-size:15px;font-weight:600;color:#fff;margin-bottom:5px;}
+.mc-desc{font-size:9px;color:rgba(255,255,255,.45);line-height:1.5;letter-spacing:.04em;}
+.mc-border{position:absolute;inset:0;border:1px solid rgba(255,255,255,.05);border-radius:3px;transition:border-color .3s;}
+.mc:hover .mc-border{border-color:rgba(212,168,67,.45);}
+
+/* Team strip */
+.team-strip{padding:0 36px 44px;}
+.team-scroll{display:flex;gap:10px;overflow-x:auto;padding-bottom:10px;scrollbar-width:none;}
+.team-scroll::-webkit-scrollbar{display:none;}
+.tc{min-width:132px;background:var(--card);border-radius:3px;padding:18px 14px;text-align:center;border:1px solid rgba(255,255,255,.05);cursor:pointer;transition:all .3s;flex-shrink:0;}
+.tc:hover{border-color:rgba(212,168,67,.3);transform:translateY(-3px);}
+.tc-av{width:48px;height:48px;border-radius:50%;margin:0 auto 9px;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:16px;font-weight:700;color:#080808;}
+.tc-name{font-size:11px;font-weight:600;color:#fff;margin-bottom:3px;}
+.tc-role{font-size:8px;letter-spacing:.1em;color:var(--text3);text-transform:uppercase;}
+.tc-status{display:inline-flex;align-items:center;gap:4px;font-size:8px;color:var(--text3);margin-top:7px;text-transform:uppercase;letter-spacing:.07em;}
+.dot{width:6px;height:6px;border-radius:50%;}
+.dot.on{background:#27ae60;box-shadow:0 0 5px #27ae60;}
+.dot.off{background:#444;}
+
+/* ── MODULE SCREENS ── */
+.mscrn{padding:82px 36px 40px;animation:fadeUp .35s ease both;}
+.mhdr{margin-bottom:36px;display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.mhdr-l{}
+.m-ey{font-size:9px;letter-spacing:.25em;color:var(--gold);text-transform:uppercase;margin-bottom:5px;}
+.m-title{font-family:'Cinzel',serif;font-size:clamp(22px,3vw,34px);font-weight:700;color:#fff;}
+.btn-g{padding:10px 20px;background:var(--gold);color:#080808;font-family:'Cinzel',serif;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border:none;cursor:pointer;transition:all .2s;}
+.btn-g:hover{background:var(--gold-bright);}
+.btn-o{padding:10px 20px;background:transparent;color:var(--gold);font-family:'Cinzel',serif;font-size:9px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;border:1px solid rgba(212,168,67,.4);cursor:pointer;transition:all .2s;}
+.btn-o:hover{background:rgba(212,168,67,.1);}
+.btn-r{padding:10px 20px;background:rgba(192,57,43,.15);color:#e74c3c;font-family:'Cinzel',serif;font-size:9px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;border:1px solid rgba(192,57,43,.3);cursor:pointer;transition:all .2s;}
+.btn-r:hover{background:rgba(192,57,43,.25);}
+
+/* ── SCHEDULE ── */
+.sched-layout{display:grid;grid-template-columns:188px 1fr;gap:18px;min-width:0;}
+.sched-panel{background:var(--card);border-radius:4px;padding:14px;border:1px solid var(--border-dim);}
+.panel-lbl{font-size:8px;letter-spacing:.2em;color:var(--text3);text-transform:uppercase;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border-dim);}
+.sm{display:flex;align-items:center;gap:8px;padding:8px;border-radius:3px;cursor:grab;margin-bottom:5px;border:1px solid rgba(255,255,255,.05);transition:all .2s;}
+.sm:hover{border-color:rgba(212,168,67,.3);background:rgba(212,168,67,.05);}
+.sm-av{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cinzel',serif;font-size:10px;font-weight:700;color:#080808;flex-shrink:0;}
+.sm-n{font-size:10px;font-weight:600;color:#fff;}
+.sm-r{font-size:8px;color:var(--text3);letter-spacing:.07em;}
+
+/* Grid */
+.sched-grid-wrap{overflow-x:auto;}
+.sg-header{display:grid;grid-template-columns:110px repeat(7,1fr);gap:2px;margin-bottom:2px;}
+.sg-hcell{background:var(--card);padding:10px 7px;text-align:center;}
+.sg-hcell.today{background:rgba(212,168,67,.09);border-top:2px solid var(--gold);}
+.sg-day{font-family:'Cinzel',serif;font-size:10px;font-weight:600;color:#fff;letter-spacing:.07em;}
+.sg-date{font-size:8px;color:var(--text3);margin-top:2px;}
+.sg-row{display:grid;grid-template-columns:110px repeat(7,1fr);gap:2px;margin-bottom:2px;}
+.sg-sec{background:var(--card);padding:7px;display:flex;align-items:center;}
+.sec-label{font-size:8px;letter-spacing:.09em;color:var(--text2);text-transform:uppercase;padding:3px 7px;border-left:2px solid var(--gold);line-height:1.4;}
+.sg-cell{background:rgba(22,22,22,.9);min-height:78px;border:1px solid rgba(255,255,255,.04);padding:5px;cursor:pointer;transition:background .2s;position:relative;}
+.sg-cell:hover{background:rgba(212,168,67,.05);border-color:rgba(212,168,67,.2);}
+.sg-cell .add-hint{position:absolute;bottom:4px;right:6px;font-size:9px;color:var(--text3);opacity:0;transition:opacity .2s;}
+.sg-cell:hover .add-hint{opacity:1;}
+.shift-blk{background:linear-gradient(135deg,rgba(212,168,67,.14) 0%,rgba(212,168,67,.05) 100%);border:1px solid rgba(212,168,67,.28);border-radius:2px;padding:5px 6px;margin-bottom:3px;cursor:pointer;transition:all .2s;}
+.shift-blk:hover{border-color:rgba(212,168,67,.6);}
+.sb-name{font-size:9px;font-weight:700;color:#fff;margin-bottom:1px;}
+.sb-time{font-size:8px;color:var(--gold);font-family:'JetBrains Mono',monospace;}
+.sb-sec{font-size:7px;color:var(--text3);margin-top:2px;letter-spacing:.06em;}
+.sb-tasks{display:flex;flex-wrap:wrap;gap:2px;margin-top:3px;}
+.tbadge{font-size:6px;padding:1px 4px;border-radius:1px;letter-spacing:.04em;text-transform:uppercase;}
+.tbadge.op{background:rgba(39,174,96,.2);color:#27ae60;}
+.tbadge.cl{background:rgba(192,57,43,.2);color:#e74c3c;}
+.tbadge.bt{background:rgba(41,128,185,.2);color:#2980b9;}
+.tbadge.wt{background:rgba(241,196,15,.2);color:#f1c40f;}
+.break-bar{background:rgba(142,68,173,.12);border:1px solid rgba(142,68,173,.25);border-radius:2px;padding:3px 5px;margin-top:3px;font-size:7px;color:#9b59b6;font-family:'JetBrains Mono',monospace;}
+
+/* Week controls */
+.week-nav{display:flex;align-items:center;gap:10px;margin-bottom:24px;flex-wrap:wrap;}
+.wn-btn{width:30px;height:30px;background:var(--card);border:1px solid rgba(255,255,255,.1);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;transition:all .2s;}
+.wn-btn:hover{border-color:var(--gold);color:var(--gold);}
+.wn-lbl{font-family:'Cinzel',serif;font-size:12px;color:#fff;letter-spacing:.08em;min-width:170px;text-align:center;}
+
+/* ── MODAL ── */
+.modal-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.88);z-index:2000;align-items:center;justify-content:center;}
+.modal-ov.open{display:flex;}
+.modal{background:#141414;border:1px solid rgba(212,168,67,.2);width:500px;max-width:95vw;max-height:90vh;overflow-y:auto;padding:28px;animation:mIn .22s ease;}
+@keyframes mIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.modal-title{font-family:'Cinzel',serif;font-size:17px;font-weight:700;color:#fff;margin-bottom:3px;}
+.modal-sub{font-size:10px;color:var(--text3);letter-spacing:.1em;margin-bottom:24px;}
+.fg{margin-bottom:17px;}
+.fl{font-size:8px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:7px;display:block;}
+.fi,.fs{width:100%;background:var(--bg);border:1px solid rgba(255,255,255,.1);color:#fff;padding:9px 12px;font-family:'Raleway',sans-serif;font-size:11px;outline:none;transition:border-color .2s;}
+.fi:focus,.fs:focus{border-color:var(--gold);}
+.fs option{background:#141414;}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:11px;}
+.task-cbs{display:flex;flex-direction:column;gap:7px;}
+.tcb{display:flex;align-items:center;gap:9px;cursor:pointer;}
+.tcb input[type=checkbox]{accent-color:var(--gold);width:13px;height:13px;}
+.tcb-l{font-size:11px;color:var(--text2);display:flex;align-items:center;gap:7px;}
+.modal-acts{display:flex;gap:10px;margin-top:24px;justify-content:flex-end;}
+
+/* ── SOP ── */
+.sop-layout{display:grid;grid-template-columns:260px 1fr;gap:18px;}
+.sop-sb{background:var(--card);border-radius:4px;padding:18px;border:1px solid var(--border-dim);}
+.sop-sb-lbl{font-size:8px;letter-spacing:.2em;color:var(--text3);text-transform:uppercase;margin-bottom:14px;}
+.sop-opt{padding:10px;border:1px solid rgba(255,255,255,.05);border-radius:3px;margin-bottom:7px;cursor:pointer;transition:all .2s;}
+.sop-opt:hover,.sop-opt.active{border-color:rgba(212,168,67,.4);background:rgba(212,168,67,.06);}
+.sop-ot{font-size:11px;font-weight:600;color:#fff;margin-bottom:2px;}
+.sop-od{font-size:8px;color:var(--text3);letter-spacing:.06em;}
+.sop-main{background:var(--card);border-radius:4px;border:1px solid var(--border-dim);overflow:hidden;}
+.sop-mhdr{padding:18px 22px;border-bottom:1px solid var(--border-dim);display:flex;justify-content:space-between;align-items:center;}
+.sop-mt{font-family:'Cinzel',serif;font-size:15px;font-weight:600;color:#fff;}
+.sop-body{padding:22px;max-height:62vh;overflow-y:auto;}
+.sop-sh{display:flex;align-items:center;gap:11px;margin-bottom:14px;margin-top:22px;}
+.sop-sh:first-child{margin-top:0;}
+.sop-si{width:30px;height:30px;background:rgba(212,168,67,.1);border:1px solid rgba(212,168,67,.2);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;}
+.sop-st{font-family:'Cinzel',serif;font-size:12px;font-weight:600;color:var(--gold);letter-spacing:.09em;}
+.sop-cl{list-style:none;padding-left:41px;margin-bottom:14px;}
+.sop-cl li{font-size:11px;color:var(--text2);padding:5px 0;border-bottom:1px solid rgba(255,255,255,.04);display:flex;align-items:flex-start;gap:9px;line-height:1.5;}
+.sop-cl li::before{content:'';width:13px;height:13px;border:1px solid rgba(212,168,67,.4);border-radius:2px;flex-shrink:0;margin-top:1px;}
+.sop-note{background:rgba(212,168,67,.06);border-left:2px solid var(--gold);padding:10px 14px;margin:14px 0;font-size:10px;color:var(--text2);line-height:1.6;}
+
+/* ── INVENTORY ── */
+.inv-tabs{display:flex;gap:2px;margin-bottom:22px;}
+.it{padding:9px 22px;background:var(--card);border:1px solid rgba(255,255,255,.05);color:var(--text2);font-family:'Cinzel',serif;font-size:9px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:all .2s;}
+.it.active{background:rgba(212,168,67,.1);border-color:rgba(212,168,67,.4);color:var(--gold);}
+.it:hover:not(.active){border-color:rgba(255,255,255,.15);color:#fff;}
+.inv-toolbar{display:flex;gap:11px;margin-bottom:18px;align-items:center;flex-wrap:wrap;}
+.inv-search{background:var(--card);border:1px solid rgba(255,255,255,.1);color:#fff;padding:8px 12px;font-family:'Raleway',sans-serif;font-size:11px;outline:none;width:200px;transition:border-color .2s;}
+.inv-search:focus{border-color:var(--gold);}
+.inv-search::placeholder{color:var(--text3);}
+.upload-zone{border:1px dashed rgba(212,168,67,.3);padding:8px 18px;display:flex;align-items:center;gap:9px;cursor:pointer;transition:all .2s;}
+.upload-zone:hover{background:rgba(212,168,67,.05);border-color:rgba(212,168,67,.55);}
+.uz-icon{font-size:17px;}
+.uz-text{font-size:10px;color:var(--text3);letter-spacing:.05em;}
+.uz-text strong{color:var(--gold);}
+.inv-tbl{width:100%;border-collapse:collapse;font-size:11px;}
+.inv-tbl th{text-align:left;padding:9px 12px;font-size:7px;letter-spacing:.2em;color:var(--text3);text-transform:uppercase;background:rgba(255,255,255,.025);border-bottom:1px solid rgba(255,255,255,.06);font-family:'Cinzel',serif;font-weight:600;}
+.inv-tbl td{padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.04);color:var(--text2);transition:background .15s;}
+.inv-tbl tr:hover td{background:rgba(212,168,67,.03);}
+.inv-tbl td:first-child{color:#fff;font-weight:500;}
+.ibadge{display:inline-block;padding:2px 7px;font-size:8px;letter-spacing:.07em;border-radius:2px;}
+.ibadge.hi{background:rgba(39,174,96,.15);color:#27ae60;}
+.ibadge.md{background:rgba(241,196,15,.15);color:#f1c40f;}
+.ibadge.lo{background:rgba(192,57,43,.15);color:#e74c3c;}
+.inv-qi{width:58px;background:var(--bg);border:1px solid rgba(255,255,255,.08);color:#fff;padding:4px 7px;font-family:'JetBrains Mono',monospace;font-size:10px;outline:none;text-align:center;}
+.inv-qi:focus{border-color:var(--gold);}
+.inv-wrap{background:var(--card);border:1px solid var(--border-dim);border-radius:3px;overflow:hidden;}
+
+/* ── NEWS ── */
+.news-cats{display:flex;gap:7px;margin-bottom:26px;flex-wrap:wrap;}
+.nc{padding:5px 14px;font-size:8px;letter-spacing:.15em;text-transform:uppercase;border:1px solid rgba(255,255,255,.1);color:var(--text3);cursor:pointer;transition:all .2s;}
+.nc.active{border-color:var(--gold);color:var(--gold);background:rgba(212,168,67,.08);}
+.nc:hover:not(.active){border-color:rgba(255,255,255,.2);color:#fff;}
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:15px;}
+.ncard{background:var(--card);border:1px solid rgba(255,255,255,.05);border-radius:3px;overflow:hidden;cursor:pointer;transition:all .3s;}
+.ncard:hover{border-color:rgba(212,168,67,.3);transform:translateY(-3px);box-shadow:0 12px 24px rgba(0,0,0,.45);}
+.nc-img{height:132px;position:relative;overflow:hidden;}
+.nc-img-bg{position:absolute;inset:0;transition:transform .5s;}
+.ncard:hover .nc-img-bg{transform:scale(1.05);}
+.nc-body{padding:14px;}
+.nc-src{font-size:7px;letter-spacing:.2em;color:var(--gold);text-transform:uppercase;margin-bottom:5px;display:flex;align-items:center;gap:7px;}
+.nc-src::before{content:'';width:16px;height:1px;background:var(--gold);}
+.nc-title{font-family:'Cinzel',serif;font-size:12px;font-weight:600;color:#fff;line-height:1.45;margin-bottom:7px;}
+.nc-exc{font-size:10px;color:var(--text3);line-height:1.6;margin-bottom:11px;}
+.nc-meta{display:flex;align-items:center;justify-content:space-between;font-size:8px;color:var(--text3);letter-spacing:.07em;text-transform:uppercase;}
+
+/* ── SCANNER ── */
+.scan-layout{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:900px;}
+.scan-box{background:var(--card);border:1px solid var(--border-dim);border-radius:4px;overflow:hidden;}
+.scan-vf{height:260px;background:#0a0a0a;position:relative;display:flex;align-items:center;justify-content:center;}
+.scan-frame{width:180px;height:180px;position:relative;}
+.sc{position:absolute;width:18px;height:18px;border-color:var(--gold);border-style:solid;}
+.sc.tl{top:0;left:0;border-width:2px 0 0 2px;}
+.sc.tr{top:0;right:0;border-width:2px 2px 0 0;}
+.sc.bl{bottom:0;left:0;border-width:0 0 2px 2px;}
+.sc.br{bottom:0;right:0;border-width:0 2px 2px 0;}
+.scan-line{position:absolute;left:8px;right:8px;height:1px;background:linear-gradient(to right,transparent,var(--gold),transparent);animation:scanA 2.2s linear infinite;}
+@keyframes scanA{0%{top:0;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:100%;opacity:0}}
+.scan-hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font-size:9px;letter-spacing:.15em;color:var(--text3);text-transform:uppercase;}
+.scan-body{padding:18px;}
+.scan-results{background:var(--card);border:1px solid var(--border-dim);border-radius:4px;padding:18px;}
+.scan-r-title{font-family:'Cinzel',serif;font-size:13px;font-weight:600;color:#fff;margin-bottom:14px;padding-bottom:10px;border-bottom:1px solid var(--border-dim);}
+.scan-item{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.04);}
+.si-name{font-size:11px;color:#fff;font-weight:500;}
+.si-sku{font-size:8px;color:var(--text3);font-family:'JetBrains Mono',monospace;margin-top:2px;}
+.si-qty{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold);}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:22px;right:22px;background:var(--card);border:1px solid rgba(212,168,67,.4);border-left:3px solid var(--gold);padding:12px 18px;font-size:11px;color:#fff;z-index:3000;transform:translateX(130%);transition:transform .3s ease;max-width:260px;border-radius:2px;}
+.toast.show{transform:translateX(0);}
+.toast-t{font-family:'Cinzel',serif;font-size:10px;color:var(--gold);margin-bottom:3px;}
+
+/* Scrollbar */
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-track{background:#0f0f0f;}
+::-webkit-scrollbar-thumb{background:#2a2a2a;border-radius:2px;}
+::-webkit-scrollbar-thumb:hover{background:var(--gold-dim);}
+
+.flex{display:flex;} .gap-8{gap:8px;} .gap-12{gap:12px;} .items-center{align-items:center;}
+.justify-between{justify-content:space-between;} .flex-wrap{flex-wrap:wrap;}
+.mt-8{margin-top:8px;} .mt-16{margin-top:16px;}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════
+     LOGIN
+═══════════════════════════════════════════════ -->
+<div id="s-login" class="screen active">
+  <div class="l-bg"></div>
+  <div class="l-ghost">BDP</div>
+  <div class="l-wrap">
+    <div class="l-eyebrow">Operations Platform</div>
+    <div class="l-rule"><div class="l-rule-line"></div><div style="font-size:20px">🥃</div><div class="l-rule-line"></div></div>
+    <div class="l-title">Bar Du Port</div>
+    <div class="l-city">Dubai · Marina District</div>
+    <div class="l-divider"></div>
+    <div class="l-prompt">Select your role to continue</div>
+    <div class="l-roles">
+      <div class="r-card" onclick="selectRole('manager',this)">
+        <div class="r-icon">👔</div>
+        <div class="r-name">Manager</div>
+        <div class="r-desc">Full access · All modules</div>
+      </div>
+      <div class="r-card" onclick="selectRole('bartender',this)">
+        <div class="r-icon">🍹</div>
+        <div class="r-name">Lead Bartender</div>
+        <div class="r-desc">Operations · Shift tools</div>
+      </div>
+    </div>
+    <button class="l-btn" id="loginBtn" onclick="doLogin()">Enter Platform</button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     MANAGER DASHBOARD
+═══════════════════════════════════════════════ -->
+<div id="s-dash" class="screen">
+  <nav class="nav">
+    <div class="nav-brand" onclick="showScreen('s-dash')">BAR DU PORT <span>/ DUBAI</span></div>
+    <div class="nav-links">
+      <button class="nl active" onclick="showScreen('s-dash');setActive(this)">Dashboard</button>
+      <button class="nl" onclick="showScreen('s-sched');setActive(this)">Schedule</button>
+      <button class="nl" onclick="showScreen('s-sop');setActive(this)">SOPs</button>
+      <button class="nl" onclick="showScreen('s-inv');setActive(this)">Inventory</button>
+      <button class="nl" onclick="showScreen('s-news');setActive(this)">News</button>
+      <button class="nl" onclick="showScreen('s-scan');setActive(this)">Scanner</button>
+    </div>
+    <div class="nav-r">
+      <div class="badge" id="roleBadge">Manager</div>
+      <button class="nav-out" onclick="logout()">Sign Out</button>
+    </div>
+  </nav>
+  <div class="main">
+    <div class="dash-hero">
+      <div class="dh-greet">Good Evening, Management</div>
+      <div class="dh-title">Operations Overview</div>
+      <div class="dh-date" id="dashDate"></div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="st-label">On Shift Tonight</div><div class="st-val" id="statShift">6</div><div class="st-sub">↑ Full House</div></div>
+      <div class="stat"><div class="st-label">Active Sections</div><div class="st-val">4</div><div class="st-sub">All Zones Open</div></div>
+      <div class="stat"><div class="st-label">Pending SOPs</div><div class="st-val">2</div><div class="st-sub">Needs Review</div></div>
+      <div class="stat"><div class="st-label">Inventory Items</div><div class="st-val">48</div><div class="st-sub">3 Low Stock Alerts</div></div>
+      <div class="stat"><div class="st-label">Week Shifts</div><div class="st-val">21</div><div class="st-sub">Fully Scheduled</div></div>
+    </div>
+    <div class="sh"><h2>Modules</h2><div class="sh-line"></div></div>
+    <div class="modules">
+      <div class="mc mc-1" onclick="navModule('s-sched')">
+        <div class="mc-bg"></div><div class="mc-ov"></div>
+        <div class="mc-num">01</div>
+        <div class="mc-icon">📅</div>
+        <div class="mc-body">
+          <div class="mc-tag">Module 01</div>
+          <div class="mc-title">Scheduling</div>
+          <div class="mc-desc">Weekly shifts · Section assignment · Break rotations · Task allocation</div>
+        </div>
+        <div class="mc-border"></div>
+      </div>
+      <div class="mc mc-2" onclick="navModule('s-sop')">
+        <div class="mc-bg"></div><div class="mc-ov"></div>
+        <div class="mc-num">02</div>
+        <div class="mc-icon">📋</div>
+        <div class="mc-body">
+          <div class="mc-tag">Module 02</div>
+          <div class="mc-title">SOPs & Tasks</div>
+          <div class="mc-desc">Opening · Closing procedures · Weekly task generator</div>
+        </div>
+        <div class="mc-border"></div>
+      </div>
+      <div class="mc mc-3" onclick="navModule('s-inv')">
+        <div class="mc-bg"></div><div class="mc-ov"></div>
+        <div class="mc-num">03</div>
+        <div class="mc-icon">📦</div>
+        <div class="mc-body">
+          <div class="mc-tag">Module 03</div>
+          <div class="mc-title">Inventory</div>
+          <div class="mc-desc">Alcohol · Glassware · Tools · Upload & export XLSX</div>
+        </div>
+        <div class="mc-border"></div>
+      </div>
+      <div class="mc mc-4" onclick="navModule('s-news')">
+        <div class="mc-bg"></div><div class="mc-ov"></div>
+        <div class="mc-num">04</div>
+        <div class="mc-icon">📰</div>
+        <div class="mc-body">
+          <div class="mc-tag">Module 04</div>
+          <div class="mc-title">Industry News</div>
+          <div class="mc-desc">Bar World · Imbibe · Tales of the Cocktail · Spirited Authority</div>
+        </div>
+        <div class="mc-border"></div>
+      </div>
+    </div>
+    <div class="sh"><h2>Tonight's Team</h2><div class="sh-line"></div></div>
+    <div class="team-strip">
+      <div class="team-scroll" id="teamStrip"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCHEDULE
+═══════════════════════════════════════════════ -->
+<div id="s-sched" class="screen">
+  <nav class="nav">
+    <div class="nav-brand" onclick="showScreen('s-dash')">BAR DU PORT <span>/ DUBAI</span></div>
+    <div class="nav-links">
+      <button class="nl" onclick="showScreen('s-dash');setActive(this)">Dashboard</button>
+      <button class="nl active" onclick="showScreen('s-sched');setActive(this)">Schedule</button>
+      <button class="nl" onclick="showScreen('s-sop');setActive(this)">SOPs</button>
+      <button class="nl" onclick="showScreen('s-inv');setActive(this)">Inventory</button>
+      <button class="nl" onclick="showScreen('s-news');setActive(this)">News</button>
+      <button class="nl" onclick="showScreen('s-scan');setActive(this)">Scanner</button>
+    </div>
+    <div class="nav-r">
+      <div class="badge" id="roleBadge2">Manager</div>
+      <button class="nav-out" onclick="logout()">Sign Out</button>
+    </div>
+  </nav>
+  <div class="mscrn">
+    <div class="mhdr">
+      <div class="mhdr-l">
+        <div class="m-ey">Module 01</div>
+        <div class="m-title">Weekly Schedule</div>
+      </div>
+      <div class="flex gap-12 flex-wrap">
+        <button class="btn-o" onclick="clearWeek()">Clear Week</button>
+        <button class="btn-g" onclick="exportSchedule()">Export PDF</button>
+      </div>
+    </div>
+    <div class="week-nav">
+      <button class="wn-btn" onclick="changeWeek(-1)">‹</button>
+      <div class="wn-lbl" id="weekLabel"></div>
+      <button class="wn-btn" onclick="changeWeek(1)">›</button>
+      <div style="flex:1"></div>
+      <div style="display:flex;gap:8px;align-items:center;font-size:9px;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;">
+        <span style="display:flex;align-items:center;gap:4px"><span class="tbadge op">OP</span> Opening</span>
+        <span style="display:flex;align-items:center;gap:4px"><span class="tbadge cl">CL</span> Closing</span>
+        <span style="display:flex;align-items:center;gap:4px"><span class="tbadge bt">BT</span> Batch</span>
+        <span style="display:flex;align-items:center;gap:4px"><span class="tbadge wt">WS</span> Wastage</span>
+      </div>
+    </div>
+    <div class="sched-layout">
+      <div class="sched-panel">
+        <div class="panel-lbl">Team · Click to assign</div>
+        <div id="teamPanel"></div>
+      </div>
+      <div class="sched-grid-wrap">
+        <div class="sg-header" id="sgHeader"></div>
+        <div id="sgBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SOP
+═══════════════════════════════════════════════ -->
+<div id="s-sop" class="screen">
+  <nav class="nav">
+    <div class="nav-brand" onclick="showScreen('s-dash')">BAR DU PORT <span>/ DUBAI</span></div>
+    <div class="nav-links">
+      <button class="nl" onclick="showScreen('s-dash');setActive(this)">Dashboard</button>
+      <button class="nl" onclick="showScreen('s-sched');setActive(this)">Schedule</button>
+      <button class="nl active" onclick="showScreen('s-sop');setActive(this)">SOPs</button>
+      <button class="nl" onclick="showScreen('s-inv');setActive(this)">Inventory</button>
+      <button class="nl" onclick="showScreen('s-news');setActive(this)">News</button>
+      <button class="nl" onclick="showScreen('s-scan');setActive(this)">Scanner</button>
+    </div>
+    <div class="nav-r">
+      <div class="badge">Manager</div>
+      <button class="nav-out" onclick="logout()">Sign Out</button>
+    </div>
+  </nav>
+  <div class="mscrn">
+    <div class="mhdr">
+      <div class="mhdr-l">
+        <div class="m-ey">Module 02</div>
+        <div class="m-title">SOPs & Task Generator</div>
+      </div>
+      <button class="btn-g" onclick="printSOP()">Print / Export</button>
+    </div>
+    <div class="sop-layout">
+      <div class="sop-sb">
+        <div class="sop-sb-lbl">Select Procedure</div>
+        <div class="sop-opt active" onclick="loadSOP('opening',this)">
+          <div class="sop-ot">🌅 Opening Procedure</div>
+          <div class="sop-od">Full pre-shift mise en place</div>
+        </div>
+        <div class="sop-opt" onclick="loadSOP('closing',this)">
+          <div class="sop-ot">🌙 Closing Procedure</div>
+          <div class="sop-od">End of night deep clean</div>
+        </div>
+        <div class="sop-opt" onclick="loadSOP('weekly',this)">
+          <div class="sop-ot">📆 Weekly Tasks</div>
+          <div class="sop-od">Maintenance &amp; rotation schedule</div>
+        </div>
+        <div class="sop-opt" onclick="loadSOP('wastage',this)">
+          <div class="sop-ot">🔴 Wastage Report</div>
+          <div class="sop-od">Spillage · Breakage · Write-off</div>
+        </div>
+        <div class="sop-opt" onclick="loadSOP('batch',this)">
+          <div class="sop-ot">⚗️ Batch Production</div>
+          <div class="sop-od">Syrups · Infusions · Pre-mixes</div>
+        </div>
+        <div style="margin-top:20px;padding-top:14px;border-top:1px solid var(--border-dim);">
+          <div class="sop-sb-lbl">Sections</div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:10px;color:var(--text2)"><input type="checkbox" checked style="accent-color:var(--gold)"> Main Bar</label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:10px;color:var(--text2)"><input type="checkbox" checked style="accent-color:var(--gold)"> Indoor Bar</label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:10px;color:var(--text2)"><input type="checkbox" checked style="accent-color:var(--gold)"> Terrace Bar</label>
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:10px;color:var(--text2)"><input type="checkbox" checked style="accent-color:var(--gold)"> Support / Prep</label>
+          </div>
+        </div>
+      </div>
+      <div class="sop-main">
+        <div class="sop-mhdr">
+          <div class="sop-mt" id="sopTitle">Opening Procedure — Bar Du Port</div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-o" onclick="regenerateSOP()">Regenerate</button>
+          </div>
+        </div>
+        <div class="sop-body" id="sopBody"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     INVENTORY
+═══════════════════════════════════════════════ -->
+<div id="s-inv" class="screen">
+  <nav class="nav">
+    <div class="nav-brand" onclick="showScreen('s-dash')">BAR DU PORT <span>/ DUBAI</span></div>
+    <div class="nav-links">
+      <button class="nl" onclick="showScreen('s-dash');setActive(this)">Dashboard</button>
+      <button class="nl" onclick="showScreen('s-sched');setActive(this)">Schedule</button>
+      <button class="nl" onclick="showScreen('s-sop');setActive(this)">SOPs</button>
+      <button class="nl active" onclick="showScreen('s-inv');setActive(this)">Inventory</button>
+      <button class="nl" onclick="showScreen('s-news');setActive(this)">News</button>
+      <button class="nl" onclick="showScreen('s-scan');setActive(this)">Scanner</button>
+    </div>
+    <div class="nav-r">
+      <div class="badge">Manager</div>
+      <button class="nav-out" onclick="logout()">Sign Out</button>
+    </div>
+  </nav>
+  <div class="mscrn">
+    <div class="mhdr">
+      <div class="mhdr-l">
+        <div class="m-ey">Module 03</div>
+        <div class="m-title">Inventory Management</div>
+      </div>
+      <div class="flex gap-12 flex-wrap">
+        <button class="btn-o" onclick="importInv()">↑ Upload XLSX</button>
+        <button class="btn-g" onclick="exportInv()">↓ Export XLSX</button>
+      </div>
+    </div>
+    <div class="inv-tabs">
+      <div class="it active" onclick="switchInvTab('alcohol',this)">🥃 Alcohol</div>
+      <div class="it" onclick="switchInvTab('glassware',this)">🍷 Glassware</div>
+      <div class="it" onclick="switchInvTab('tools',this)">🔧 Tools & Equipment</div>
+    </div>
+    <div class="inv-toolbar">
+      <input class="inv-search" placeholder="Search items…" oninput="filterInv(this.value)" id="invSearch">
+      <div class="upload-zone" onclick="importInv()">
+        <div class="uz-icon">📎</div>
+        <div class="uz-text"><strong>Upload</strong> or drag XLSX/CSV inventory file</div>
+      </div>
+      <button class="btn-r" onclick="flagLow()">⚠ Show Low Stock</button>
+    </div>
+    <div class="inv-wrap">
+      <table class="inv-tbl">
+        <thead id="invHead"></thead>
+        <tbody id="invBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     NEWS
+═══════════════════════════════════════════════ -->
+<div id="s-news" class="screen">
+  <nav class="nav">
+    <div class="nav-brand" onclick="showScreen('s-dash')">BAR DU PORT <span>/ DUBAI</span></div>
+    <div class="nav-links">
+      <button class="nl" onclick="showScreen('s-dash');setActive(this)">Dashboard</button>
+      <button class="nl" onclick="showScreen('s-sched');setActive(this)">Schedule</button>
+      <button class="nl" onclick="showScreen('s-sop');setActive(this)">SOPs</button>
+      <button class="nl" onclick="showScreen('s-inv');setActive(this)">Inventory</button>
+      <button class="nl active" onclick="showScreen('s-news');setActive(this)">News</button>
+      <button class="nl" onclick="showScreen('s-scan');setActive(this)">Scanner</button>
+    </div>
+    <div class="nav-r">
+      <div class="badge">Manager</div>
+      <button class="nav-out" onclick="logout()">Sign Out</button>
+    </div>
+  </nav>
+  <div class="mscrn">
+    <div class="mhdr">
+      <div class="mhdr-l">
+        <div class="m-ey">Module 04</div>
+        <div class="m-title">Industry News Feed</div>
+      </div>
+      <button class="btn-o" onclick="refreshNews()">↻ Refresh</button>
+    </div>
+    <div class="news-cats">
+      <div class="nc active" onclick="filterNews('all',this)">All</div>
+      <div class="nc" onclick="filterNews('cocktails',this)">Cocktails</div>
+      <div class="nc" onclick="filterNews('spirits',this)">Spirits</div>
+      <div class="nc" onclick="filterNews('industry',this)">Industry</div>
+      <div class="nc" onclick="filterNews('awards',this)">Awards</div>
+      <div class="nc" onclick="filterNews('dubai',this)">Dubai F&B</div>
+    </div>
+    <div class="news-grid" id="newsGrid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SCANNER
+═══════════════════════════════════════════════ -->
+<div id="s-scan" class="screen">
+  <nav class="nav">
+    <div class="nav-brand" onclick="showScreen('s-dash')">BAR DU PORT <span>/ DUBAI</span></div>
+    <div class="nav-links">
+      <button class="nl" onclick="showScreen('s-dash');setActive(this)">Dashboard</button>
+      <button class="nl" onclick="showScreen('s-sched');setActive(this)">Schedule</button>
+      <button class="nl" onclick="showScreen('s-sop');setActive(this)">SOPs</button>
+      <button class="nl" onclick="showScreen('s-inv');setActive(this)">Inventory</button>
+      <button class="nl" onclick="showScreen('s-news');setActive(this)">News</button>
+      <button class="nl active" onclick="showScreen('s-scan');setActive(this)">Scanner</button>
+    </div>
+    <div class="nav-r">
+      <div class="badge">Manager</div>
+      <button class="nav-out" onclick="logout()">Sign Out</button>
+    </div>
+  </nav>
+  <div class="mscrn">
+    <div class="mhdr">
+      <div class="mhdr-l">
+        <div class="m-ey">Bonus Module</div>
+        <div class="m-title">Barcode / Invoice Scanner</div>
+      </div>
+    </div>
+    <div class="scan-layout">
+      <div>
+        <div class="scan-box" style="margin-bottom:16px;">
+          <div class="scan-vf">
+            <div class="scan-frame">
+              <div class="sc tl"></div><div class="sc tr"></div>
+              <div class="sc bl"></div><div class="sc br"></div>
+              <div class="scan-line"></div>
+            </div>
+            <div class="scan-hint">Align barcode within frame</div>
+          </div>
+          <div class="scan-body">
+            <div style="margin-bottom:12px;">
+              <label class="fl">Scan Mode</label>
+              <select class="fs" style="width:100%">
+                <option>Barcode — Single Item</option>
+                <option>QR Code — Invoice</option>
+                <option>Zone Count — Bulk Inventory</option>
+              </select>
+            </div>
+            <div class="flex gap-8">
+              <button class="btn-g" style="flex:1" onclick="simulateScan()">▶ Start Scan</button>
+              <button class="btn-o" onclick="manualEntry()">Manual Entry</button>
+            </div>
+          </div>
+        </div>
+        <!-- Zone Counting -->
+        <div class="scan-box">
+          <div style="padding:16px;border-bottom:1px solid var(--border-dim);">
+            <div style="font-family:'Cinzel',serif;font-size:13px;color:#fff;margin-bottom:3px;">Zone-Based Parallel Count</div>
+            <div style="font-size:9px;color:var(--text3);letter-spacing:.06em;">Assign staff to count simultaneously</div>
+          </div>
+          <div style="padding:16px;">
+            <div id="zoneCount"></div>
+            <button class="btn-g" style="width:100%;margin-top:12px;" onclick="startZoneCount()">Start Zone Count Session</button>
+          </div>
+        </div>
+      </div>
+      <div class="scan-results">
+        <div class="scan-r-title">Scanned Items — Invoice #INV-2024-0611</div>
+        <div id="scanItems"></div>
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--border-dim);display:flex;justify-content:space-between;align-items:center;">
+          <div style="font-size:10px;color:var(--text3);letter-spacing:.08em;text-transform:uppercase;">Total Items Scanned</div>
+          <div style="font-family:'Cinzel',serif;font-size:18px;color:var(--gold);" id="scanTotal">0</div>
+        </div>
+        <div class="flex gap-8 mt-16">
+          <button class="btn-o" style="flex:1" onclick="matchInvoice()">Match Invoice</button>
+          <button class="btn-g" style="flex:1" onclick="updateInventory()">Update Inventory</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SHIFT MODAL
+═══════════════════════════════════════════════ -->
+<div class="modal-ov" id="shiftModal">
+  <div class="modal">
+    <div class="modal-title">Assign Shift</div>
+    <div class="modal-sub" id="modalSub">Section · Day</div>
+    <div class="fg">
+      <label class="fl">Team Member</label>
+      <select class="fs" id="shiftMember"></select>
+    </div>
+    <div class="fr">
+      <div class="fg">
+        <label class="fl">Start Time</label>
+        <input class="fi" type="time" id="shiftStart" value="18:00">
+      </div>
+      <div class="fg">
+        <label class="fl">End Time</label>
+        <input class="fi" type="time" id="shiftEnd" value="02:00">
+      </div>
+    </div>
+    <div class="fg">
+      <label class="fl">Break Time</label>
+      <input class="fi" type="text" id="shiftBreak" placeholder="e.g. 22:00 – 22:30">
+    </div>
+    <div class="fg">
+      <label class="fl">Tasks</label>
+      <div class="task-cbs">
+        <label class="tcb"><input type="checkbox" id="t-opening"><span class="tcb-l"><span class="tbadge op">OP</span> Opening / Mise en Place</span></label>
+        <label class="tcb"><input type="checkbox" id="t-closing"><span class="tcb-l"><span class="tbadge cl">CL</span> Closing / Deep Clean</span></label>
+        <label class="tcb"><input type="checkbox" id="t-batch"><span class="tcb-l"><span class="tbadge bt">BT</span> Production / Batch</span></label>
+        <label class="tcb"><input type="checkbox" id="t-wastage"><span class="tcb-l"><span class="tbadge wt">WS</span> Wastage Reporting</span></label>
+      </div>
+    </div>
+    <div class="fg">
+      <label class="fl">Notes</label>
+      <input class="fi" type="text" id="shiftNotes" placeholder="e.g. Gelato batch prep, cocktail station setup…">
+    </div>
+    <div class="modal-acts">
+      <button class="btn-r" onclick="deleteShift()">Remove</button>
+      <button class="btn-o" onclick="closeModal()">Cancel</button>
+      <button class="btn-g" onclick="saveShift()">Save Shift</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <div class="toast-t" id="toastTitle"></div>
+  <div id="toastMsg"></div>
+</div>
+
+<script>
+// ═══════════════════════════════════
+// DATA
+// ═══════════════════════════════════
+const TEAM = [
+  {id:1,name:'Alex Martinez',role:'Lead Bartender',init:'AM',color:'#D4A843',on:true},
+  {id:2,name:'Sarah Chen',role:'Bartender',init:'SC',color:'#2980b9',on:true},
+  {id:3,name:'Omar Hassan',role:'Bartender',init:'OH',color:'#27ae60',on:true},
+  {id:4,name:'Priya Patel',role:'Bartender',init:'PP',color:'#8e44ad',on:false},
+  {id:5,name:'James Wilson',role:'Bar Back',init:'JW',color:'#e67e22',on:true},
+  {id:6,name:'Leila Nazari',role:'Bartender',init:'LN',color:'#c0392b',on:true},
+  {id:7,name:'David Kim',role:'Bartender',init:'DK',color:'#16a085',on:false},
+  {id:8,name:'Mia Rossi',role:'Bar Back',init:'MR',color:'#d35400',on:true}
+];
+
+const SECTIONS = ['Main Bar','Indoor Bar','Terrace Bar','Support / Prep','— Custom —'];
+const DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+
+let currentWeekOffset = 0;
+let scheduleData = {}; // key: "secIdx_dayIdx"
+let currentCell = null;
+let currentShiftKey = null;
+let currentInvTab = 'alcohol';
+let role = 'manager';
+
+// Sample schedule data
+const sampleShifts = {
+  '0_0':{memberId:1,start:'18:00',end:'02:00',brk:'22:00–22:30',tasks:['opening','batch'],notes:'Cocktail station + Gelato batch'},
+  '0_1':{memberId:2,start:'18:00',end:'02:00',brk:'22:30–23:00',tasks:['opening','closing'],notes:''},
+  '1_0':{memberId:3,start:'17:00',end:'01:00',brk:'21:30–22:00',tasks:['opening','wastage'],notes:''},
+  '1_2':{memberId:6,start:'18:00',end:'02:00',brk:'22:00–22:30',tasks:['closing'],notes:''},
+  '2_1':{memberId:2,start:'19:00',end:'03:00',brk:'23:00–23:30',tasks:['opening','batch'],notes:'Terrace full setup'},
+  '2_3':{memberId:7,start:'18:00',end:'02:00',brk:'22:00–22:30',tasks:['opening','closing'],notes:''},
+  '3_0':{memberId:5,start:'16:00',end:'00:00',brk:'20:00–20:30',tasks:['batch'],notes:'Prep station'},
+  '3_2':{memberId:8,start:'17:00',end:'01:00',brk:'21:00–21:30',tasks:['opening'],notes:''},
+};
+Object.assign(scheduleData, sampleShifts);
+
+// ═══════════════════════════════════
+// INVENTORY DATA
+// ═══════════════════════════════════
+const invData = {
+  alcohol:[
+    {name:'Hendricks Gin',sku:'GIN-001',cat:'Gin',unit:'750ml',qty:8,par:12,status:'lo'},
+    {name:'Tanqueray No.10',sku:'GIN-002',cat:'Gin',unit:'750ml',qty:14,par:12,status:'hi'},
+    {name:'Bacardi Superior',sku:'RUM-001',cat:'Rum',unit:'750ml',qty:6,par:10,status:'md'},
+    {name:'Mount Gay Eclipse',sku:'RUM-002',cat:'Rum',unit:'750ml',qty:4,par:8,status:'lo'},
+    {name:'Grey Goose Vodka',sku:'VOD-001',cat:'Vodka',unit:'750ml',qty:10,par:10,status:'md'},
+    {name:'Ketel One',sku:'VOD-002',cat:'Vodka',unit:'750ml',qty:16,par:12,status:'hi'},
+    {name:'Patrón Silver',sku:'TEQ-001',cat:'Tequila',unit:'750ml',qty:9,par:10,status:'md'},
+    {name:'Don Julio Blanco',sku:'TEQ-002',cat:'Tequila',unit:'750ml',qty:3,par:8,status:'lo'},
+    {name:'Johnnie Walker Black',sku:'WHI-001',cat:'Whisky',unit:'750ml',qty:12,par:12,status:'hi'},
+    {name:'Monkey Shoulder',sku:'WHI-002',cat:'Whisky',unit:'750ml',qty:7,par:10,status:'md'},
+    {name:'Aperol',sku:'LIQ-001',cat:'Liqueur',unit:'700ml',qty:8,par:8,status:'md'},
+    {name:'Campari',sku:'LIQ-002',cat:'Liqueur',unit:'700ml',qty:5,par:8,status:'md'},
+    {name:'Cointreau',sku:'LIQ-003',cat:'Liqueur',unit:'700ml',qty:3,par:6,status:'lo'},
+    {name:'Kahlúa',sku:'LIQ-004',cat:'Liqueur',unit:'700ml',qty:4,par:6,status:'md'},
+    {name:'Moët Champagne',sku:'WIN-001',cat:'Wine',unit:'750ml',qty:24,par:24,status:'hi'},
+    {name:'Whispering Angel Rosé',sku:'WIN-002',cat:'Wine',unit:'750ml',qty:18,par:20,status:'md'},
+  ],
+  glassware:[
+    {name:'Coupe Glass',sku:'GL-001',cat:'Cocktail',unit:'Each',qty:48,par:40,status:'hi'},
+    {name:'Rocks Glass (Old Fashioned)',sku:'GL-002',cat:'Cocktail',unit:'Each',qty:36,par:36,status:'hi'},
+    {name:'Highball Glass',sku:'GL-003',cat:'Cocktail',unit:'Each',qty:24,par:40,status:'lo'},
+    {name:'Nick & Nora',sku:'GL-004',cat:'Cocktail',unit:'Each',qty:18,par:24,status:'md'},
+    {name:'Champagne Flute',sku:'GL-005',cat:'Wine',unit:'Each',qty:60,par:50,status:'hi'},
+    {name:'Wine Glass (Red)',sku:'GL-006',cat:'Wine',unit:'Each',qty:40,par:48,status:'md'},
+    {name:'Wine Glass (White)',sku:'GL-007',cat:'Wine',unit:'Each',qty:40,par:48,status:'md'},
+    {name:'Beer Pint Glass',sku:'GL-008',cat:'Beer',unit:'Each',qty:30,par:30,status:'hi'},
+    {name:'Shot Glass',sku:'GL-009',cat:'Spirits',unit:'Each',qty:16,par:24,status:'md'},
+    {name:'Martini Glass',sku:'GL-010',cat:'Cocktail',unit:'Each',qty:20,par:24,status:'md'},
+    {name:'Hurricane Glass',sku:'GL-011',cat:'Cocktail',unit:'Each',qty:8,par:20,status:'lo'},
+  ],
+  tools:[
+    {name:'Boston Shaker (tin)',sku:'TL-001',cat:'Shaking',unit:'Each',qty:8,par:8,status:'hi'},
+    {name:'Cobbler Shaker',sku:'TL-002',cat:'Shaking',unit:'Each',qty:4,par:4,status:'hi'},
+    {name:'Mixing Glass (crystal)',sku:'TL-003',cat:'Stirring',unit:'Each',qty:6,par:6,status:'hi'},
+    {name:'Bar Spoon',sku:'TL-004',cat:'Stirring',unit:'Each',qty:10,par:8,status:'hi'},
+    {name:'Hawthorne Strainer',sku:'TL-005',cat:'Straining',unit:'Each',qty:6,par:8,status:'md'},
+    {name:'Fine Mesh Strainer',sku:'TL-006',cat:'Straining',unit:'Each',qty:4,par:6,status:'md'},
+    {name:'Jigger (1oz/2oz)',sku:'TL-007',cat:'Measuring',unit:'Each',qty:12,par:10,status:'hi'},
+    {name:'Channel Knife',sku:'TL-008',cat:'Garnish',unit:'Each',qty:3,par:6,status:'lo'},
+    {name:'Peeler',sku:'TL-009',cat:'Garnish',unit:'Each',qty:4,par:6,status:'md'},
+    {name:'Muddler',sku:'TL-010',cat:'Muddling',unit:'Each',qty:5,par:6,status:'md'},
+    {name:'Ice Scoop',sku:'TL-011',cat:'Ice',unit:'Each',qty:6,par:6,status:'hi'},
+    {name:'Ice Pick',sku:'TL-012',cat:'Ice',unit:'Each',qty:2,par:4,status:'lo'},
+    {name:'Hand Juicer',sku:'TL-013',cat:'Juice',unit:'Each',qty:3,par:4,status:'md'},
+    {name:'Speed Pourers',sku:'TL-014',cat:'Pouring',unit:'Pack',qty:5,par:6,status:'md'},
+  ]
+};
+
+// ═══════════════════════════════════
+// SOP DATA
+// ═══════════════════════════════════
+const SOPs = {
+  opening:{
+    title:'Opening Procedure — Bar Du Port',
+    sections:[
+      {icon:'🔑',title:'Arrival & Opening (15:30–16:00)',items:[
+        'Unlock venue — disable alarm, check all entry points',
+        'Sign into POS system and verify cash float (AED 2,000 standard)',
+        'Check previous shift handover log for any flagged issues',
+        'Review reservation system — confirm expected covers and VIP tables',
+        'Receive any morning deliveries — sign delivery notes, cross-check invoice',
+      ]},
+      {icon:'🧹',title:'Bar Setup — All Sections (16:00–17:00)',items:[
+        'Wipe down all bar surfaces with approved food-safe sanitizer',
+        'Polish all glassware to streak-free finish — check for chips/cracks',
+        'Set up garnish station: citrus peels, olives, cherries, herbs, edible flowers',
+        'Check all speed rail bottles — rotate FIFO, ensure correct labels face forward',
+        'Top up ice wells — ensure ice is fresh and uncontaminated',
+        'Set up cocktail mats, coasters, napkin holders at each station',
+        'Check and refill all syrups, bitters, mixers',
+        'Test all soda guns and CO₂ levels',
+      ]},
+      {icon:'🍹',title:'Mise en Place — Cocktail Station',items:[
+        'Pre-batch all house cocktails per batch sheet (see Batch SOP)',
+        'Set up shakers, strainers, mixing glasses at each section',
+        'Prepare fresh-squeezed juices: lime, lemon, grapefruit (minimum 500ml each)',
+        'Confirm correct glassware chilled and staged for service',
+        'Label all pre-batched items with time, date, and bartender initials',
+      ]},
+      {icon:'📋',title:'Service Readiness Check',items:[
+        'Print current menu — check for 86'd items with kitchen',
+        'Ensure all staff are in correct uniform with nametags',
+        'Brief team on nightly specials, VIP guests, and any operational changes',
+        'Confirm all bar sections have working POS terminals',
+        'Test music system and lighting rigs',
+        'Final walk-through: Main Bar → Indoor → Terrace → Support',
+      ]},
+    ],
+    note:'Complete this checklist minimum 30 minutes before first guests arrive. Lead Bartender to sign off on checklist before service commences.'
+  },
+  closing:{
+    title:'Closing Procedure — Bar Du Port',
+    sections:[
+      {icon:'🍾',title:'Last Call & Wind Down',items:[
+        'Announce last call 30 minutes before closing time',
+        'Begin wrapping garnish station — cover and refrigerate all perishables',
+        'Clear and polish glassware as service reduces',
+        'Begin reconciling any open tabs — notify floor team of any remaining bills',
+        'Secure remaining open bottles with pourers capped',
+      ]},
+      {icon:'🧽',title:'Deep Clean — All Sections',items:[
+        'Empty ice wells completely — sanitize and dry',
+        'Clean all speed rails — remove, wipe bottles, clean rail with sanitizer',
+        'Deep clean all bar surfaces with approved chemicals',
+        'Scrub and sanitize blender, mixing glasses, and all equipment',
+        'Clean and descale espresso machine if applicable',
+        'Degrease and sanitize floor mats',
+        'Clean behind all equipment — check for spillage or pest evidence',
+        'Sanitize all taps and draught lines (nightly flush)',
+      ]},
+      {icon:'📦',title:'Stock & Inventory',items:[
+        'Complete nightly stock count — enter into inventory system',
+        'Log all wastage, spillage, and breakages on Wastage Report form',
+        'Return all opened bottles to correct storage — lock spirits cabinet',
+        'Consolidate opened wine — record in wine log',
+        'Reorder any items below par level — submit order by 01:00',
+      ]},
+      {icon:'💰',title:'Cash & Admin',items:[
+        'Count till float — reconcile against POS Z-report',
+        'Complete cash drop form and secure in safe',
+        'Send nightly sales summary to management via WhatsApp',
+        'Log any incidents, staff issues, or maintenance needs in shift log',
+        'Complete handover notes for opening team',
+      ]},
+      {icon:'🔒',title:'Lock-Up',items:[
+        'Ensure all guests have vacated premises',
+        'Set alarm — confirm all zones activated',
+        'Lock all bar service areas and storage rooms',
+        'Final check: taps off, ovens off, all gas valves closed',
+        'Last person to leave signs the close-out log with timestamp',
+      ]},
+    ],
+    note:'Closing Lead Bartender is responsible for all sections being signed off. DO NOT leave venue until all sections are checked.'
+  },
+  weekly:{
+    title:'Weekly Task Schedule — Bar Du Port',
+    sections:[
+      {icon:'📅',title:'Monday — Deep Maintenance',items:[
+        'Full spirits inventory count and reconciliation',
+        'Clean and organize back-bar display — dust bottles, relabel if needed',
+        'Deep clean ice machine — scheduled weekly sanitization cycle',
+        'Calibrate all jiggers and measuring equipment',
+        'Update cocktail menu boards and specials inserts',
+      ]},
+      {icon:'📅',title:'Tuesday — Batch Production',items:[
+        'Produce all house-made syrups: Demerara, Honey, Ginger, Hibiscus',
+        'Infuse current seasonal spirits (see Batch Production SOP)',
+        'Make fresh cordials and shrubs as per batch sheet',
+        'Restock cocktail kits for service staff areas',
+        'Quality check all batches — taste, label, date',
+      ]},
+      {icon:'📅',title:'Wednesday — Glassware & Equipment',items:[
+        'Full glassware audit — count, inspect, retire chipped/cracked glass',
+        'Deep clean all draft lines and kegs',
+        'Sharpen and maintain all bar knives and tools',
+        'Check all bar stools and furniture for damage — report to maintenance',
+        'Test all CO₂ regulators and change cylinders if below 25%',
+      ]},
+      {icon:'📅',title:'Thursday — Training & Development',items:[
+        'Bartender skills session: current cocktail menu — 30 mins',
+        'Review new spirits arrivals and supplier samples',
+        'Update team on any menu changes effective the coming week',
+        'Conduct cocktail photography session for social media',
+      ]},
+      {icon:'📅',title:'Friday/Saturday — Peak Prep',items:[
+        'Double all standard batch volumes for weekend service',
+        'Extra garnish prep — minimum 2x weekday quantities',
+        'Ensure all glassware polished and staged before 17:00',
+        'Full ice well top-up at 15:00 and 17:00',
+        'Management pre-service brief at 17:30 sharp',
+      ]},
+    ],
+    note:'Tasks are assigned at Monday team meeting. Each task is claimed by a team member and signed off on completion.'
+  },
+  wastage:{
+    title:'Wastage & Loss Report — Bar Du Port',
+    sections:[
+      {icon:'🔴',title:'Reporting Protocol',items:[
+        'All wastage must be reported in real-time via app or written log',
+        'Categories: Spillage · Breakage · Expiry · Over-pouring · Theft (suspected)',
+        'Minimum information required: Item name, quantity, time, reason, staff member',
+        'Estimated cost must be logged for each incident',
+        'Shift supervisor to countersign all wastage reports',
+      ]},
+      {icon:'📊',title:'Acceptable Thresholds (Weekly)',items:[
+        'Spirits wastage: ≤ AED 200 / week',
+        'Wine wastage: ≤ AED 150 / week',
+        'Beer wastage: ≤ 3 pints / shift',
+        'Glassware breakage: ≤ 2 items / shift (beyond this triggers review)',
+        'Anything above threshold: escalate to Manager within 24 hours',
+      ]},
+      {icon:'🛡️',title:'Prevention Measures',items:[
+        'All pouring to use calibrated jiggers — free-pouring prohibited for spirits',
+        'Non-slip mats at all bar stations — report any slip hazards immediately',
+        'Double-check all cocktail builds before service at busy periods',
+        'Train all staff on proper handling of champagne and carbonated wines',
+        'Use tray service during high-volume periods to reduce drops',
+      ]},
+    ],
+    note:'Wastage log is reviewed weekly by Management. Persistent patterns will trigger retraining. All reports are confidential.'
+  },
+  batch:{
+    title:'Batch Production SOP — Bar Du Port',
+    sections:[
+      {icon:'⚗️',title:'Pre-Production Setup',items:[
+        'Sanitize all equipment: immersion blenders, containers, funnels, labels',
+        'Gather all ingredients — check freshness, expiry dates',
+        'Print current batch sheet — never batch from memory',
+        'Use calibrated scales for all measurements — no eyeballing',
+        'Prepare labeling station: printed labels, date gun, pen for initials',
+      ]},
+      {icon:'🍋',title:'Citrus & Juice Batches',items:[
+        'Press minimum 1L fresh lime juice for each service day',
+        'Press minimum 1L fresh lemon juice for each service day',
+        'Grapefruit juice as required — check menu for current demand',
+        'Filter all juices through fine mesh — remove all seeds and pulp',
+        'Label: Product name · Volume · Date pressed · Press-by date (48hr)',
+      ]},
+      {icon:'🍯',title:'Syrup Production',items:[
+        'Demerara 2:1 — standard base syrup (2L minimum on Tuesdays)',
+        'Honey Syrup 1:1 — blend with warm water (1L minimum)',
+        'Ginger Syrup — fresh ginger juice + demerara (500ml)',
+        'Hibiscus Cordial — dried flowers, citric acid, sugar (see recipe card)',
+        'All syrups to cool before bottling — never refrigerate warm',
+        'Shelf life: refrigerated syrups = 2 weeks · citrus = 48 hours',
+      ]},
+      {icon:'🥃',title:'Spirit Infusions',items:[
+        'Current infusions must be listed on Batch Board in prep area',
+        'Taste and approve all infusions before service — Lead Bartender sign-off required',
+        'Label clearly with spirit base, infusion ingredients, start date, approved-for-service date',
+        'Infusion log must be updated whenever a new batch starts',
+        'Dispose of expired infusions properly — log wastage',
+      ]},
+    ],
+    note:'All batch production is a specialist task. Designated Batch Bartender assigned weekly. Quality approval required from Lead before any batch is used in service.'
+  }
+};
+
+// ═══════════════════════════════════
+// NEWS DATA
+// ═══════════════════════════════════
+const newsItems = [
+  {src:'Imbibe Magazine',title:'The 50 Best New Bar Openings of 2024',exc:'A definitive guide to the most exciting new cocktail bars that opened their doors this year, from Tokyo to Dubai.',time:'2h ago',cat:'industry',img:'linear-gradient(135deg,#1a0a00 0%,#6e2b0a 100%)'},
+  {src:'Tales of the Cocktail',title:'Spirited Awards 2024 — Full Winners List',exc:'The global bar industry celebrates its finest at the annual Tales of the Cocktail Spirited Awards in New Orleans.',time:'4h ago',cat:'awards',img:'linear-gradient(135deg,#0d1b2a 0%,#1b4f72 100%)'},
+  {src:'Bar World',title:'Sustainable Cocktail Menus: Zero-Waste Techniques Making Waves',exc:'Bartenders worldwide are turning kitchen scraps into signature cocktails, with fermented syrups and vegetable-forward drinks dominating.',time:'6h ago',cat:'cocktails',img:'linear-gradient(135deg,#0a1a0a 0%,#1d5c1d 100%)'},
+  {src:'Spirited Authority',title:'The Rise of Low-ABV: How Non-Alcoholic Spirits Are Reshaping Bar Culture',exc:'Premium non-alcoholic spirits have surged 300% in the UAE market, with high-end venues adding dedicated sober cocktail menus.',time:'8h ago',cat:'industry',img:'linear-gradient(135deg,#13001a 0%,#4a0070 100%)'},
+  {src:'Gulf News F&B',title:'Dubai\'s Rooftop Bar Scene: What\'s Hot This Season',exc:'From Marina skyline views to desert-themed concepts, Dubai\'s F&B scene continues to push boundaries in hospitality design.',time:'12h ago',cat:'dubai',img:'linear-gradient(135deg,#1a1a00 0%,#5c5c00 100%)'},
+  {src:'Drinks Business',title:'Tequila Overtakes Whisky as UAE\'s Fastest-Growing Spirit Category',exc:'Agave spirits see unprecedented growth across Gulf markets, with premium añejo expressions seeing 45% YoY growth.',time:'1d ago',cat:'spirits',img:'linear-gradient(135deg,#1a0000 0%,#5c0000 100%)'},
+  {src:'Punch Magazine',title:'The Death of the Martini? How Clarified Cocktails Are Taking Over',exc:'Crystal-clear cocktails with unexpected flavors have become the signature style for award-winning bars worldwide.',time:'1d ago',cat:'cocktails',img:'linear-gradient(135deg,#001a1a 0%,#005c5c 100%)'},
+  {src:'Food & Wine',title:'Behind the Bar: Meet the Mixologists Shaping MENA\'s Cocktail Scene',exc:'A new generation of Middle Eastern bartenders are blending local ingredients and cultural influences into globally recognized programs.',time:'2d ago',cat:'dubai',img:'linear-gradient(135deg,#1a0a0a 0%,#4a1515 100%)'},
+  {src:'Bar & Restaurant',title:'WSET Level 3 Spirits: Is It Worth It for Your Team?',exc:'With certification costs rising, bar managers weigh the return on investment for professional spirits education.',time:'2d ago',cat:'industry',img:'linear-gradient(135deg,#0a0a1a 0%,#15154a 100%)'},
+];
+
+// Scanner sample data
+const scanSamples = [
+  {name:'Hendricks Gin 750ml',sku:'GIN-001',qty:6},
+  {name:'Grey Goose Vodka 750ml',sku:'VOD-001',qty:12},
+  {name:'Patrón Silver Tequila',sku:'TEQ-001',qty:3},
+  {name:'Aperol 700ml',sku:'LIQ-001',qty:8},
+  {name:'Cointreau 700ml',sku:'LIQ-003',qty:4},
+];
+
+// ═══════════════════════════════════
+// STATE
+// ═══════════════════════════════════
+let selectedRole = null;
+let currentSOP = 'opening';
+
+// ═══════════════════════════════════
+// LOGIN
+// ═══════════════════════════════════
+function selectRole(r, el) {
+  selectedRole = r;
+  document.querySelectorAll('.r-card').forEach(c=>c.classList.remove('sel'));
+  el.classList.add('sel');
+  document.getElementById('loginBtn').classList.add('vis');
+}
+
+function doLogin() {
+  if (!selectedRole) return;
+  role = selectedRole;
+  document.getElementById('roleBadge').textContent = role === 'manager' ? 'Manager' : 'Lead Bartender';
+  document.getElementById('roleBadge2').textContent = role === 'manager' ? 'Manager' : 'Lead Bartender';
+  showScreen('s-dash');
+  initDash();
+  toast('Welcome Back','Bar Du Port Operations loaded.');
+}
+
+function logout() {
+  showScreen('s-login');
+  selectedRole = null;
+  document.querySelectorAll('.r-card').forEach(c=>c.classList.remove('sel'));
+  document.getElementById('loginBtn').classList.remove('vis');
+}
+
+// ═══════════════════════════════════
+// NAVIGATION
+// ═══════════════════════════════════
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(id==='s-dash') initDash();
+  if(id==='s-sched') initSchedule();
+  if(id==='s-sop') loadSOP('opening', document.querySelector('.sop-opt'));
+  if(id==='s-inv') renderInv();
+  if(id==='s-news') renderNews();
+  if(id==='s-scan') initScanner();
+}
+
+function navModule(id) {
+  showScreen(id);
+}
+
+function setActive(el) {
+  el.closest('.nav-links').querySelectorAll('.nl').forEach(n=>n.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ═══════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════
+function initDash() {
+  const d = new Date();
+  document.getElementById('dashDate').textContent = d.toLocaleDateString('en-AE',{weekday:'long',year:'numeric',month:'long',day:'numeric'}) + ' · Dubai, UAE';
+  const strip = document.getElementById('teamStrip');
+  strip.innerHTML = '';
+  TEAM.forEach(m=>{
+    strip.innerHTML += `<div class="tc" onclick="toast('${m.name}','${m.role} · ${m.on?'On Shift':'Off Tonight'}')">
+      <div class="tc-av" style="background:${m.color}">${m.init}</div>
+      <div class="tc-name">${m.name}</div>
+      <div class="tc-role">${m.role}</div>
+      <div class="tc-status"><span class="dot ${m.on?'on':'off'}"></span>${m.on?'On Shift':'Off'}</div>
+    </div>`;
+  });
+}
+
+// ═══════════════════════════════════
+// SCHEDULE
+// ═══════════════════════════════════
+function getWeekDates() {
+  const now = new Date();
+  const day = now.getDay();
+  const mon = new Date(now);
+  mon.setDate(now.getDate() - (day===0?6:day-1) + currentWeekOffset*7);
+  return Array.from({length:7},(_,i)=>{const d=new Date(mon);d.setDate(mon.getDate()+i);return d;});
+}
+
+function initSchedule() {
+  const dates = getWeekDates();
+  const today = new Date();
+
+  // Week label
+  document.getElementById('weekLabel').textContent =
+    `${dates[0].toLocaleDateString('en',{month:'short',day:'numeric'})} — ${dates[6].toLocaleDateString('en',{month:'short',day:'numeric',year:'numeric'})}`;
+
+  // Header
+  const hdr = document.getElementById('sgHeader');
+  hdr.innerHTML = `<div class="sg-hcell"><div class="sg-day" style="font-size:8px;color:var(--text3)">SECTION</div></div>`;
+  dates.forEach((d,i)=>{
+    const isToday = d.toDateString()===today.toDateString();
+    hdr.innerHTML += `<div class="sg-hcell ${isToday?'today':''}">
+      <div class="sg-day">${DAYS[i]}</div>
+      <div class="sg-date">${d.getDate()} ${d.toLocaleDateString('en',{month:'short'})}</div>
+    </div>`;
+  });
+
+  // Team panel
+  const panel = document.getElementById('teamPanel');
+  panel.innerHTML = '';
+  TEAM.forEach(m=>{
+    panel.innerHTML += `<div class="sm" title="${m.name}">
+      <div class="sm-av" style="background:${m.color}">${m.init}</div>
+      <div><div class="sm-n">${m.name.split(' ')[0]}</div><div class="sm-r">${m.role}</div></div>
+    </div>`;
+  });
+
+  // Grid body
+  const body = document.getElementById('sgBody');
+  body.innerHTML = '';
+  SECTIONS.forEach((sec,si)=>{
+    let row = `<div class="sg-row">
+      <div class="sg-sec"><div class="sec-label">${sec}</div></div>`;
+    for(let d=0;d<7;d++){
+      const key = `${si}_${d}`;
+      const shift = scheduleData[key];
+      let inner = '';
+      if(shift){
+        const m = TEAM.find(t=>t.id===shift.memberId);
+        inner = `<div class="shift-blk" onclick="editShift('${key}','${sec}','${DAYS[d]}')">
+          <div style="display:flex;align-items:center;gap:5px">
+            <div style="width:18px;height:18px;border-radius:50%;background:${m?m.color:'#666'};display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:700;color:#080808;flex-shrink:0">${m?m.init:'?'}</div>
+            <div class="sb-name">${m?m.name.split(' ')[0]:'—'}</div>
+          </div>
+          <div class="sb-time">${shift.start}–${shift.end}</div>
+          ${shift.brk?`<div class="break-bar">⏸ ${shift.brk}</div>`:''}
+          <div class="sb-tasks">${(shift.tasks||[]).map(t=>`<span class="tbadge ${t==='opening'?'op':t==='closing'?'cl':t==='batch'?'bt':'wt'}">${t==='opening'?'OP':t==='closing'?'CL':t==='batch'?'BT':'WS'}</span>`).join('')}</div>
+        </div>`;
+      }
+      row += `<div class="sg-cell" onclick="${shift?'':'openModal(\''+key+'\',\''+sec+'\',\''+DAYS[d]+'\')'}">
+        ${inner}
+        ${!shift?'<span class="add-hint">+ Add</span>':''}
+      </div>`;
+    }
+    row += '</div>';
+    body.innerHTML += row;
+  });
+}
+
+function changeWeek(dir) {
+  currentWeekOffset += dir;
+  initSchedule();
+}
+
+// Modal logic
+let modalKey = '';
+function openModal(key, sec, day) {
+  modalKey = key;
+  document.getElementById('modalSub').textContent = `${sec} · ${day}`;
+  const sel = document.getElementById('shiftMember');
+  sel.innerHTML = TEAM.map(m=>`<option value="${m.id}">${m.name} — ${m.role}</option>`).join('');
+  document.getElementById('shiftStart').value = '18:00';
+  document.getElementById('shiftEnd').value = '02:00';
+  document.getElementById('shiftBreak').value = '';
+  document.getElementById('shiftNotes').value = '';
+  ['opening','closing','batch','wastage'].forEach(t=>document.getElementById('t-'+t).checked=false);
+  document.getElementById('shiftModal').classList.add('open');
+}
+
+function editShift(key, sec, day) {
+  const shift = scheduleData[key];
+  if(!shift) return;
+  modalKey = key;
+  document.getElementById('modalSub').textContent = `${sec} · ${day}`;
+  const sel = document.getElementById('shiftMember');
+  sel.innerHTML = TEAM.map(m=>`<option value="${m.id}" ${m.id===shift.memberId?'selected':''}>${m.name} — ${m.role}</option>`).join('');
+  document.getElementById('shiftStart').value = shift.start;
+  document.getElementById('shiftEnd').value = shift.end;
+  document.getElementById('shiftBreak').value = shift.brk||'';
+  document.getElementById('shiftNotes').value = shift.notes||'';
+  ['opening','closing','batch','wastage'].forEach(t=>document.getElementById('t-'+t).checked=(shift.tasks||[]).includes(t));
+  document.getElementById('shiftModal').classList.add('open');
+}
+
+function saveShift() {
+  const memberId = parseInt(document.getElementById('shiftMember').value);
+  const start = document.getElementById('shiftStart').value;
+  const end = document.getElementById('shiftEnd').value;
+  const brk = document.getElementById('shiftBreak').value;
+  const notes = document.getElementById('shiftNotes').value;
+  const tasks = ['opening','closing','batch','wastage'].filter(t=>document.getElementById('t-'+t).checked);
+  scheduleData[modalKey] = {memberId,start,end,brk,tasks,notes};
+  closeModal();
+  initSchedule();
+  toast('Shift Saved','Schedule updated successfully.');
+}
+
+function deleteShift() {
+  delete scheduleData[modalKey];
+  closeModal();
+  initSchedule();
+  toast('Shift Removed','Entry cleared from schedule.');
+}
+
+function closeModal() {
+  document.getElementById('shiftModal').classList.remove('open');
+}
+
+function clearWeek() {
+  if(confirm('Clear all shifts for this week?')) {
+    scheduleData = {};
+    initSchedule();
+    toast('Week Cleared','All shifts removed.');
+  }
+}
+
+function exportSchedule() {
+  toast('Export','Schedule exported as PDF (demo).');
+}
+
+// ═══════════════════════════════════
+// SOP
+// ═══════════════════════════════════
+function loadSOP(key, el) {
+  currentSOP = key;
+  document.querySelectorAll('.sop-opt').forEach(o=>o.classList.remove('active'));
+  if(el) el.classList.add('active');
+  const sop = SOPs[key];
+  if(!sop) return;
+  document.getElementById('sopTitle').textContent = sop.title;
+  const body = document.getElementById('sopBody');
+  body.innerHTML = '';
+  sop.sections.forEach(sec=>{
+    body.innerHTML += `<div class="sop-sh">
+      <div class="sop-si">${sec.icon}</div>
+      <div class="sop-st">${sec.title}</div>
+    </div>
+    <ul class="sop-cl">${sec.items.map(i=>`<li>${i}</li>`).join('')}</ul>`;
+  });
+  if(sop.note){
+    body.innerHTML += `<div class="sop-note">⚠ ${sop.note}</div>`;
+  }
+}
+
+function regenerateSOP() {
+  loadSOP(currentSOP, null);
+  toast('SOP Regenerated','Procedure refreshed with latest templates.');
+}
+
+function printSOP() {
+  window.print();
+}
+
+// ═══════════════════════════════════
+// INVENTORY
+// ═══════════════════════════════════
+function switchInvTab(tab, el) {
+  currentInvTab = tab;
+  document.querySelectorAll('.it').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('invSearch').value = '';
+  renderInv();
+}
+
+function renderInv(filter='') {
+  const data = invData[currentInvTab].filter(i=>
+    filter===''||i.name.toLowerCase().includes(filter.toLowerCase())||i.sku.toLowerCase().includes(filter.toLowerCase())
+  );
+  const heads = {
+    alcohol:['Item Name','SKU','Category','Unit','Qty On Hand','Par Level','Status','Actions'],
+    glassware:['Item Name','SKU','Category','Unit','Qty On Hand','Par Level','Status','Actions'],
+    tools:['Item Name','SKU','Category','Unit','Qty On Hand','Par Level','Status','Actions']
+  };
+  document.getElementById('invHead').innerHTML = `<tr>${heads[currentInvTab].map(h=>`<th>${h}</th>`).join('')}</tr>`;
+  document.getElementById('invBody').innerHTML = data.map(item=>`
+    <tr>
+      <td>${item.name}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3)">${item.sku}</td>
+      <td>${item.cat}</td>
+      <td>${item.unit}</td>
+      <td><input class="inv-qi" value="${item.qty}" onchange="updateQty('${item.sku}',this.value)"></td>
+      <td style="color:var(--text3)">${item.par}</td>
+      <td><span class="ibadge ${item.status}">${item.status==='hi'?'Good':item.status==='md'?'Medium':'Low Stock'}</span></td>
+      <td><button class="btn-o" style="padding:4px 10px;font-size:8px" onclick="toast('${item.name}','Updated in inventory')">Save</button></td>
+    </tr>
+  `).join('');
+}
+
+function filterInv(val) { renderInv(val); }
+
+function updateQty(sku, val) {
+  const item = Object.values(invData).flat().find(i=>i.sku===sku);
+  if(item) {
+    item.qty = parseInt(val)||0;
+    item.status = item.qty >= item.par ? 'hi' : item.qty >= item.par*0.5 ? 'md' : 'lo';
+  }
+}
+
+function flagLow() {
+  const data = invData[currentInvTab].filter(i=>i.status==='lo');
+  renderInv();
+  document.getElementById('invBody').innerHTML = data.map(item=>`
+    <tr style="background:rgba(192,57,43,.05)">
+      <td>${item.name}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text3)">${item.sku}</td>
+      <td>${item.cat}</td>
+      <td>${item.unit}</td>
+      <td><input class="inv-qi" value="${item.qty}"></td>
+      <td style="color:var(--text3)">${item.par}</td>
+      <td><span class="ibadge lo">Low Stock</span></td>
+      <td><button class="btn-g" style="padding:4px 10px;font-size:8px" onclick="toast('Order Placed','${item.name} — reorder submitted.')">Order</button></td>
+    </tr>
+  `).join('');
+  toast('Low Stock Filter','Showing '+data.length+' items below par.');
+}
+
+function importInv() { toast('Import','Upload functionality — connect to XLSX processor.'); }
+function exportInv() {
+  // Build CSV content
+  const data = invData[currentInvTab];
+  const headers = 'Name,SKU,Category,Unit,Qty,Par,Status';
+  const rows = data.map(i=>`"${i.name}","${i.sku}","${i.cat}","${i.unit}",${i.qty},${i.par},"${i.status==='hi'?'Good':i.status==='md'?'Medium':'Low Stock'}"`);
+  const csv = [headers,...rows].join('\n');
+  const blob = new Blob([csv],{type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `BDP_Inventory_${currentInvTab}_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  toast('Export Complete',`${currentInvTab} inventory exported as CSV.`);
+}
+
+// ═══════════════════════════════════
+// NEWS
+// ═══════════════════════════════════
+let currentNewsCat = 'all';
+function renderNews(cat) {
+  if(cat) currentNewsCat = cat;
+  const grid = document.getElementById('newsGrid');
+  const filtered = currentNewsCat==='all' ? newsItems : newsItems.filter(n=>n.cat===currentNewsCat);
+  grid.innerHTML = filtered.map(n=>`
+    <div class="ncard" onclick="toast('${n.src}','${n.title.slice(0,50)}...')">
+      <div class="nc-img"><div class="nc-img-bg" style="background:${n.img}"></div></div>
+      <div class="nc-body">
+        <div class="nc-src">${n.src}</div>
+        <div class="nc-title">${n.title}</div>
+        <div class="nc-exc">${n.exc}</div>
+        <div class="nc-meta"><span>${n.time}</span><span>Read →</span></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterNews(cat, el) {
+  document.querySelectorAll('.nc').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderNews(cat);
+}
+
+function refreshNews() {
+  renderNews();
+  toast('Feed Refreshed','Latest industry news loaded.');
+}
+
+// ═══════════════════════════════════
+// SCANNER
+// ═══════════════════════════════════
+let scannedItems = [];
+function initScanner() {
+  scannedItems = [];
+  renderScanItems();
+  renderZones();
+}
+
+function renderZones() {
+  const zones = document.getElementById('zoneCount');
+  zones.innerHTML = SECTIONS.slice(0,4).map((s,i)=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid var(--border-dim);">
+      <div>
+        <div style="font-size:11px;color:#fff">${s}</div>
+        <div style="font-size:8px;color:var(--text3);margin-top:2px">Assign counter</div>
+      </div>
+      <select class="fs" style="width:130px;padding:5px 8px;font-size:10px;">
+        <option>— Unassigned —</option>
+        ${TEAM.map(m=>`<option>${m.name.split(' ')[0]}</option>`).join('')}
+      </select>
+    </div>
+  `).join('');
+}
+
+function simulateScan() {
+  const item = scanSamples[Math.floor(Math.random()*scanSamples.length)];
+  const existing = scannedItems.find(i=>i.sku===item.sku);
+  if(existing) existing.qty += item.qty;
+  else scannedItems.push({...item});
+  renderScanItems();
+  toast('Item Scanned',`${item.name} — Qty: ${item.qty}`);
+}
+
+function renderScanItems() {
+  const el = document.getElementById('scanItems');
+  el.innerHTML = scannedItems.map(i=>`
+    <div class="scan-item">
+      <div><div class="si-name">${i.name}</div><div class="si-sku">${i.sku}</div></div>
+      <div class="si-qty">${i.qty}</div>
+    </div>
+  `).join('') || '<div style="padding:20px;text-align:center;font-size:11px;color:var(--text3)">Scan items to populate…</div>';
+  document.getElementById('scanTotal').textContent = scannedItems.reduce((a,b)=>a+b.qty,0);
+}
+
+function manualEntry() {
+  const name = prompt('Enter item name:');
+  if(!name) return;
+  const qty = parseInt(prompt('Enter quantity:'))||1;
+  scannedItems.push({name,sku:'MNL-'+Date.now().toString().slice(-4),qty});
+  renderScanItems();
+  toast('Manual Entry','Item added to scan list.');
+}
+
+function matchInvoice() { toast('Invoice Match','All items matched to Invoice #INV-2024-0611.'); }
+function updateInventory() { toast('Inventory Updated','Scanned quantities saved to inventory.'); }
+function startZoneCount() { toast('Zone Count','Zone counting session started. All counters notified.'); }
+
+// ═══════════════════════════════════
+// TOAST
+// ═══════════════════════════════════
+let toastTimer;
+function toast(title, msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastTitle').textContent = title;
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 3200);
+}
+
+// ═══════════════════════════════════
+// INIT
+// ═══════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  // Date in login
+  // Close modal on overlay click
+  document.getElementById('shiftModal').addEventListener('click', function(e){
+    if(e.target===this) closeModal();
+  });
+});
+</script>
+</body>
+</html>
